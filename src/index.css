@@ -1,6 +1,8 @@
 :root {
   --font: system-ui, -apple-system, 'Segoe UI Variable Text', 'Segoe UI', Roboto, sans-serif;
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --container: 74rem;
+  --gutter: 1.25rem;
 }
 
 /* Claro: fondo pastel azulado, tarjetas blancas */
@@ -51,21 +53,34 @@ button { font: inherit; color: inherit; cursor: pointer; }
 a { color: inherit; text-decoration: none; }
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
-main { width: min(100% - 2.5rem, 62rem); margin-inline: auto; padding-block: clamp(3rem, 9vw, 6rem) 5rem; }
+main { max-width: var(--container); margin-inline: auto; padding-inline: var(--gutter); padding-block: clamp(2rem, 6vw, 3.5rem) 4rem; }
 
-.hero { text-align: center; }
-h1 {
-  margin: 0 auto;
-  max-width: 24ch;
-  font-size: clamp(2.25rem, 6vw, 3.5rem);
-  line-height: 1.06;
-  letter-spacing: -0.035em;
-  font-weight: 700;
-  text-wrap: balance;
+/* Barra de ancho completo; su contenido comparte columna con la cuadrícula */
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: var(--surface);
+  border-bottom: 1px solid var(--line);
 }
-.hero p { margin: 1rem auto 0; max-width: 40ch; font-size: 1.125rem; color: var(--muted); text-wrap: balance; }
+.topbar-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  max-width: var(--container);
+  min-height: 4.5rem;
+  margin-inline: auto;
+  padding-inline: max(var(--gutter), env(safe-area-inset-left)) max(var(--gutter), env(safe-area-inset-right));
+}
+.brand { display: flex; align-items: center; gap: 0.875rem; min-width: 0; }
+.logo { flex: none; width: 2.5rem; height: 2.5rem; }
+.logo-bg { fill: #1f2a44; }
+:root[data-theme='dark'] .logo-bg { fill: transparent; }
+h1 { margin: 0; font-size: 1.125rem; line-height: 1.25; font-weight: 650; letter-spacing: -0.015em; }
+.brand p { margin: 0; font-size: 0.875rem; line-height: 1.3; color: var(--muted); }
 
-.toolbar { display: grid; justify-items: center; gap: 1rem; margin-block: 2.5rem 2.5rem; }
+.toolbar { display: grid; justify-items: center; gap: 1rem; margin-block: 0 2.5rem; }
 .search {
   display: flex;
   align-items: center;
@@ -103,7 +118,7 @@ kbd { display: grid; place-items: center; width: 1.5rem; height: 1.5rem; font: 5
 .chip:active { transform: scale(0.97); }
 .chip[aria-pressed='true'] { color: var(--text); background: var(--surface); box-shadow: var(--shadow); }
 
-.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(17rem, 1fr)); gap: 1.25rem; }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr)); gap: 1.25rem; }
 .card {
   position: relative;
   display: flex;
@@ -131,10 +146,7 @@ kbd { display: grid; place-items: center; width: 1.5rem; height: 1.5rem; font: 5
 .card:hover .card-go, .card:focus-visible .card-go { opacity: 0.7; transform: none; }
 
 .theme {
-  position: fixed;
-  top: 1rem;
-  right: 1rem;
-  z-index: 5;
+  flex: none;
   display: grid;
   place-items: center;
   width: 2.75rem;
@@ -159,7 +171,12 @@ kbd { display: grid; place-items: center; width: 1.5rem; height: 1.5rem; font: 5
 @keyframes reveal { from { opacity: 0; transform: translateY(12px); } }
 
 @media (hover: none) { kbd { display: none; } }
-@media (max-width: 40rem) { .card-go { display: none; } .card-media { height: 7rem; } }
+@media (max-width: 40rem) {
+  .card-go { display: none; }
+  .card-media { height: 7rem; }
+  .chips { flex-wrap: nowrap; justify-content: flex-start; gap: 0; max-width: 100%; overflow-x: auto; scrollbar-width: none; }
+  .chip { flex: none; padding-inline: 0.625rem; font-size: 0.875rem; }
+}
 @media (prefers-reduced-motion: reduce) {
   .reveal { animation: none; }
   * { transition-duration: 0.01ms !important; }

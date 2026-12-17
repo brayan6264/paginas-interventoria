@@ -3,6 +3,7 @@ import { Search, X } from 'lucide-react'
 import { APPS, CATEGORIES, SITE } from './data/apps'
 import { filterApps, type CategoryFilter } from './lib/apps'
 import { AppCard } from './components/AppCard'
+import { Logo } from './components/Logo'
 import { ThemeToggle } from './components/ThemeToggle'
 
 export default function App() {
@@ -44,14 +45,20 @@ export default function App() {
 
   return (
     <>
-      <ThemeToggle />
+      <header className="topbar">
+        <div className="topbar-inner">
+          <div className="brand">
+            <Logo />
+            <div>
+              <h1>{SITE.title}</h1>
+              <p>{SITE.subtitle}</p>
+            </div>
+          </div>
+          <ThemeToggle />
+        </div>
+      </header>
       <main ref={mainRef} onKeyDown={onArrowNav}>
-        <section className="hero reveal" style={{ '--d': '0ms' } as React.CSSProperties}>
-          <h1>{SITE.title}</h1>
-          <p>{SITE.subtitle}</p>
-        </section>
-
-        <div className="toolbar reveal" style={{ '--d': '90ms' } as React.CSSProperties}>
+        <div className="toolbar reveal" style={{ '--d': '70ms' } as React.CSSProperties}>
           <label className="search">
             <Search size={18} aria-hidden="true" />
             <input
@@ -84,7 +91,7 @@ export default function App() {
           </div>
         </div>
 
-        <div className="content reveal" style={{ '--d': '180ms' } as React.CSSProperties}>
+        <div className="content reveal" style={{ '--d': '140ms' } as React.CSSProperties}>
           <div className="grid">
             {results.map((app) => <AppCard key={app.id} app={app} />)}
           </div>
